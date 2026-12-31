@@ -3411,5 +3411,117 @@ h1{margin:clamp(28px,5vh,48px) 0 0;font-size:clamp(26px,3.4vw,34px);line-height:
   addEventListener('hashchange',fromLink);fromLink();
 })();
 </script>
+<style id="nk-css">
+#nk-fab{position:fixed;top:max(22px,calc(var(--u)*22));right:max(20px,calc(var(--u)*75));z-index:71;display:flex;align-items:center;gap:9px;font:700 14px Manrope,Inter,system-ui,sans-serif;color:#050505;background:#fff;border:0;border-radius:999px;height:44px;padding:0 18px 0 10px;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.25);transition:transform .25s}
+#nk-fab:hover{transform:translateY(-2px)}#nk-fab i{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 200deg,#4ade80,#38bdf8,#a78bfa,#4ade80);display:block;flex:none}
+html.menu-open #nk-fab{display:none}
+@media (max-width:700px){#nk-fab{top:calc(22px + env(safe-area-inset-top,0px));right:84px;height:40px;padding:0 14px 0 9px;font-size:13px}}
+#nk-fab{background:#0c0c0e;color:#dcd8d2;border:1px solid rgba(255,255,255,.1);padding:0 12px 0 9px;gap:7px;font-weight:600;letter-spacing:.01em;box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+#nk-fab i{all:unset;display:grid;grid-template-columns:repeat(5,3px);gap:2px;width:auto;height:auto;border-radius:0;background:none;flex:none}
+#nk-fab i b{width:3px;height:3px;border-radius:50%;background:#ffb25a;opacity:.18;animation:nkp 1.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes nkp{0%,100%{opacity:.16;box-shadow:none}45%{opacity:1;box-shadow:0 0 5px 1px rgba(255,170,80,.75)}}
+@media (prefers-reduced-motion:reduce){#nk-fab i b{animation:none;opacity:.7}}
+#nk-fab i{display:block;width:20px;height:20px}#nk-fab i svg{display:block;width:100%;height:100%;animation:nkspin 4s ease-in-out infinite}@keyframes nkspin{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.14) rotate(90deg)}}@media (prefers-reduced-motion:reduce){#nk-fab i svg{animation:none}}
+#nk-scrim{position:fixed;inset:0;z-index:299;display:none;background:rgba(10,10,10,.18)}#nk-scrim.on{display:block}
+#nk{position:fixed;top:0;right:0;bottom:0;z-index:300;width:min(440px,100vw);display:flex;flex-direction:column;overflow:hidden;color:#1b1a19;font:500 13px/1.5 Manrope,Inter,system-ui,sans-serif;background:#faf8f6;border-left:1px solid rgba(20,20,20,.1);box-shadow:-20px 0 60px rgba(0,0,0,.18);transform:translateX(104%);visibility:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s;padding-top:env(safe-area-inset-top,0px)}
+#nk.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#nk::before{content:"";position:absolute;inset:0 0 auto 0;height:46%;pointer-events:none;background-image:radial-gradient(rgba(226,150,100,.35) 1px,transparent 1.2px);background-size:6px 6px;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);opacity:.55}
+#nk header{position:relative;display:flex;align-items:center;justify-content:space-between;padding:20px 22px 12px}
+#nk header b{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:500;letter-spacing:-.01em}
+#nk header b svg{width:20px;height:20px}
+#nk header button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#1b1a19}#nk header button:hover{background:rgba(0,0,0,.06)}
+#nk header button:focus-visible,#nk-send:focus-visible,#nk-chips button:focus-visible{outline:2px solid #1b1a19;outline-offset:2px}
+#nk-log{position:relative;flex:1;overflow-y:auto;padding:12px 22px 8px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+#nk-log .hi{margin:auto 0 0;font-size:clamp(18px,5vw,21px);line-height:1.2;font-weight:500;letter-spacing:-.025em}
+#nk-log p{margin:0;max-width:88%;padding:11px 16px;border-radius:20px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+#nk-log .b{align-self:flex-start;background:none;border:0;border-radius:0;padding:4px 0;max-width:100%;line-height:1.6}
+#nk-log .u{align-self:flex-end;background:#1b1a19;color:#fff;border-bottom-right-radius:6px}
+#nk-log .b:first-of-type{margin-top:auto}
+#nk-chips{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:6px 22px 18px}
+#nk-chips button{font:inherit;font-size:12.5px;color:#1b1a19;text-align:left;background:#f0f0f1;border:1px solid rgba(20,20,20,.07);border-radius:999px;padding:7px 13px;cursor:pointer;transition:background .2s}#nk-chips button:hover{background:#e6e6e8}
+#nk form{position:relative;display:flex;align-items:center;margin:0 22px;background:#fff;border:1px solid #3a3836;border-radius:18px;padding:3px 8px 3px 18px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+#nk input{flex:1;min-width:0;font:inherit;font-size:13px;color:#1b1a19;background:transparent;border:0;outline:0;padding:12px 0}#nk input::placeholder{color:#8d8b89}
+#nk-send{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#6f6d6b}#nk-send:hover{background:rgba(0,0,0,.06);color:#1b1a19}#nk-send:disabled{opacity:.35;cursor:default}
+#nk footer{position:relative;display:flex;justify-content:space-between;gap:12px;padding:12px 24px calc(14px + env(safe-area-inset-bottom,0px));font-size:11px;color:#5a5755}
+.nk-dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#8d8b89;animation:nkd 1s infinite}.nk-dots span:nth-child(2){animation-delay:.15s}.nk-dots span:nth-child(3){animation-delay:.3s}@keyframes nkd{50%{transform:translateY(-4px)}}
+@media (pointer:coarse){#nk input{font-size:16px}}
+@media (prefers-reduced-motion:reduce){#nk,#nk.on{transition:none}.nk-dots span{animation:none}}
+#nk{background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.34)) !important;-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);border-left:1px solid rgba(255,255,255,.7) !important;box-shadow:-24px 0 70px rgba(20,20,30,.22),inset 1px 0 0 rgba(255,255,255,.65),inset 0 1px 0 rgba(255,255,255,.5) !important}
+#nk::before{opacity:.35}
+#nk-scrim{background:rgba(10,10,14,.12) !important}
+#nk-chips button{background:rgba(255,255,255,.5) !important;border:1px solid rgba(255,255,255,.75) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 10px rgba(20,20,40,.06),inset 0 1px 0 rgba(255,255,255,.8)}
+#nk-chips button:hover{background:rgba(255,255,255,.78) !important}
+#nk form{background:rgba(255,255,255,.55) !important;border:1px solid rgba(255,255,255,.85) !important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(20,20,40,.1),inset 0 1px 0 rgba(255,255,255,.9) !important}
+#nk header button:hover{background:rgba(255,255,255,.6)}
+#nk-log .u{background:rgba(20,20,24,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(20,20,40,.18)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#nk{background:#f5f3f0 !important}}
+.nk-act{display:flex;align-items:center;gap:2px}#nk header #nk-r{display:none}#nk header #nk-r.on{display:grid}
+#nk{border-radius:30px 0 0 30px}
+#nk form{background:#fff !important;border:1px solid rgba(20,20,20,.22) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:0 6px 20px rgba(20,20,40,.12) !important}
+#nk-chips button{border:0 !important;box-shadow:none !important}
+</style>
+<button id="nk-fab" aria-expanded="false" aria-controls="nk"><i></i>Ask Nikhil</button>
+<div id="nk-scrim"></div>
+<aside id="nk" role="dialog" aria-label="Ask Nikhil" aria-hidden="true">
+ <header><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12 6.6 17.4 12 24 12 17.4 12 12 17.4 12 24 12 17.4 6.6 12 0 12 6.6 12 12 6.6 12 0Z" fill="url(#nkg)"/></svg>Ask Nikhil</b><div class="nk-act"><button id="nk-r" aria-label="Start a new chat" title="New chat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button><button id="nk-x" aria-label="Close chat"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4 4 16"/></svg></button></div></header>
+ <div id="nk-log" aria-live="polite"><div class="hi" id="nk-hi">Hi! Ask me anything about my work.</div></div>
+ <div id="nk-chips"></div>
+ <form id="nk-f"><input id="nk-i" autocomplete="off" placeholder="Ask me anything…" aria-label="Your question"><button id="nk-send" aria-label="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500"/></svg></button></form>
+ <footer><span>AI answers can be wrong. Check anything important.</span><span id="nk-n">0/10</span></footer>
+</aside>
+<script id="nk-js">
+(function(){
+/* Set this to your deployed Cloudflare Worker URL (see worker.js) to get live Claude replies.
+   Left empty, the assistant answers from the facts below and works with no server. */
+var PROXY_URL='';
+var FACTS=[
+{k:'who about intro nikhil designer yourself introduce',a:"I'm Nikhil, a product designer based in Bangalore. I design mobility, rewards and support experiences, from driver tools to customer apps, and I'm currently open to full-time product designer roles."},
+{k:'experience work history job career company companies',a:"Most recently I was a Product Designer at Namma Yatri (June 2025 to July 2026). Before that I was a UI/UX Designer at Sulopa Technologies (July 2024 to April 2025), and I started with an internship at Hartvin Technology (April to June 2024)."},
+{k:'proud best favorite favourite highlight achievement accomplishment',a:"I'm most proud of the Namma Yatri rider app redesign: helping make city travel fairer and commission-free for 5M+ daily users."},
+{k:'rider app redesign commission free fair users million daily scale',a:"The rider app redesign at Namma Yatri is the work I'm proudest of. It helped make city travel fairer and commission-free for over 5 million daily users, and I improved the customer-side UI along the way. Customers grew by about 68% and cancellations dropped by about 25%."},
+{k:'namma yatri ride driver results impact numbers metrics',a:"At Namma Yatri I worked across both the driver and customer sides. I redesigned the rider app, improved the customer UI, introduced driver rewards, and designed the driver subscription flow, voice bot assistance, driver feedback, and help and support. Customers grew by about 68% and cancellations dropped by about 25%."},
+{k:'customer ui improve cancellations customers growth riders passenger',a:"On the customer side I improved the UI at Namma Yatri. Together with the driver rewards I introduced, customers grew by about 68% and driver and customer cancellations dropped by about 25%."},
+{k:'rewards points incentive',a:"I introduced driver rewards and points at Namma Yatri, It's part of the work that went with the customer UI improvements, and cancellations came down by about 25%."},
+{k:'subscription plan pricing',a:"I designed the driver subscription flow at Namma Yatri."},
+{k:'voice bot assistant assistance voice',a:"I designed the voice bot assistance experience at Namma Yatri."},
+{k:'feedback driver feedback ratings',a:"I designed the driver feedback flow at Namma Yatri."},
+{k:'help support customer care issues',a:"I designed the help and support experience at Namma Yatri."},
+{k:'projects apps work portfolio built designed worked yatri sathi odisha',a:"I've worked on Namma Yatri, Yatri Sathi and Odisha Yatri, and I designed the Saarige app. At Namma Yatri that included the rider app redesign, rewards and points, subscription flow, voice bot assistance, driver feedback, and help and support."},
+{k:'saarige',a:"Saarige is an app I designed, and it's featured in the Work section on this page. Scroll down to see how it came together."},
+{k:'3d assets prompting ai prompt visuals generate learn learning learned',a:"At Namma Yatri I learned AI prompting for 3D assets. When the visual designers were busy with other work, I created the visuals myself by prompting AI tools for 3D assets, which kept projects moving. I've kept experimenting since, and there's an AI Experiments page on this site with a 3D season ball I made."},
+{k:'research learning skills tools process user users insights approach',a:"I like learning by doing: I pick up new tools when a project needs them, like AI prompting for 3D assets at Namma Yatri, and I'm always keen to try new things. My formal learning includes an MCA at Jain University and a UI/UX design course at Arena Animation."},
+{k:'sulopa uiux ui ux',a:"At Sulopa Technologies I worked as a UI/UX Designer from July 2024 to April 2025, before I moved to Namma Yatri."},
+{k:'hartvin intern internship',a:"I started my career with an internship at Hartvin Technology, from April to June 2024."},
+{k:'education study studied degree university college mca course',a:"I did my MCA at Jain University in Bangalore (February 2024 to January 2026), and before that a UI/UX design course at Arena Animation, also in Bangalore (2022 to 2023)."},
+{k:'ai experiments season ball 3d fun play',a:"This site has an AI Experiments page with a Magic season ball: a tiny 3D city inside a glass ball. You can turn it, switch seasons and even control it with your hand through the camera."},
+{k:'hire available open job role opportunity full-time location relocate remote contact email reach',a:"Yes, I'm open to full-time product designer roles, in India, abroad or remote. I'm in Bangalore right now. The easiest way to reach me is the Contact section on this page."},
+{k:'resume cv download',a:"You can open my one-page resume from the Resume link in the menu."},
+{k:'design values principles philosophy strategy product',a:"I write about how I work in the 'My Design values' section further down this page. In short, I care about designs that feel simple and human, and I like solving real problems for the people using them."}];
+var CHIPS=['What projects have you worked on?','How do you approach product strategy?','What are your favorite parts of design?','What are you most proud of?'];
+(function(){var i=document.querySelector('#nk-fab i');if(i)i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="nkg" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2f7bff"/><stop offset=".55" stop-color="#19c2c9"/><stop offset="1" stop-color="#3ddc84"/></linearGradient></defs><path d="M12 0C12 6.6 17.4 12 24 12 17.4 12 12 17.4 12 24 12 17.4 6.6 12 0 12 6.6 12 12 6.6 12 0Z" fill="url(#nkg)"/></svg>'})();
+var log=document.getElementById('nk-log'),form=document.getElementById('nk-f'),inp=document.getElementById('nk-i'),box=document.getElementById('nk'),scrim=document.getElementById('nk-scrim'),cnt=document.getElementById('nk-n'),fab=document.getElementById('nk-fab'),chips=document.getElementById('nk-chips');
+var hist=[],busy=false,used=0,MAX=10;
+function add(t,c){var p=document.createElement('p');p.className=c;p.textContent=t;log.appendChild(p);log.scrollTop=log.scrollHeight;return p}
+function local(q){q=q.toLowerCase().replace(/[^a-z0-9% ]/g,' ');var w=q.split(/\s+/).filter(function(x){return x.length>2}),best=null,bs=0;
+ FACTS.forEach(function(f){var s=0,ks=f.k.split(' ');w.forEach(function(x){ks.forEach(function(k){if(k===x)s+=2;else if(k.length>3&&(k.indexOf(x)===0||x.indexOf(k)===0))s+=1})});if(s>bs){bs=s;best=f}});
+ return bs>0?best.a:"Hmm, I can only really talk about my own work. Try asking about my projects, my results at Namma Yatri, where I studied, or whether I'm open to work."}
+async function live(){var r=await fetch(PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});if(!r.ok)throw 0;var j=await r.json();if(!j.reply)throw 0;return j.reply}
+function type(el,t){if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=t;return Promise.resolve()}return new Promise(function(ok){var i=0,w=t.split(' ');el.textContent='';(function n(){i=Math.min(w.length,i+2);el.textContent=w.slice(0,i).join(' ');log.scrollTop=log.scrollHeight;i<w.length?setTimeout(n,28):ok()})()})}
+async function ask(q){if(busy||!q.trim())return;if(used>=MAX){add('You have used all 10 questions for this chat. Reach out through the Contact section to continue.','b');return}busy=true;used++;document.getElementById('nk-r').classList.add('on');cnt.textContent=used+'/'+MAX;var hi=document.getElementById('nk-hi');if(hi)hi.remove();chips.style.display='none';add(q,'u');hist.push({role:'user',content:q});
+ var d=add('','b');d.innerHTML='<span class="nk-dots"><span></span><span></span><span></span></span>';var a;
+ try{a=PROXY_URL?await live():(await new Promise(function(r){setTimeout(r,450)}),local(q))}catch(e){a=local(q)}
+ await type(d,a);hist.push({role:'assistant',content:a});log.scrollTop=log.scrollHeight;busy=false}
+function open(o){box.classList.toggle('on',o);scrim.classList.toggle('on',o);box.setAttribute('aria-hidden',!o);fab.setAttribute('aria-expanded',o);if(o)setTimeout(function(){inp.focus({preventScroll:true})},380);else fab.focus({preventScroll:true})}
+CHIPS.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){ask(c)};chips.appendChild(b)});
+function sync(){var t=document.querySelector('.links'),r=t&&t.getBoundingClientRect();if(!r||!r.height){t=document.querySelector('.burger');r=t&&t.getBoundingClientRect()}
+ if(r&&r.height){fab.style.right=t&&t.classList.contains('burger')?(document.documentElement.clientWidth-r.left+12)+'px':'';var hh=Math.round(r.height*.8);fab.style.top=(r.top+(r.height-hh)/2)+'px';fab.style.height=hh+'px';fab.style.fontSize=Math.max(12,Math.min(12.5,r.height*.3))+'px'}}
+sync();addEventListener('resize',sync);addEventListener('load',sync);setTimeout(sync,600);setInterval(sync,1000);
+fab.onclick=function(){open(!box.classList.contains('on'))};document.getElementById('nk-x').onclick=function(){open(false)};var rb=document.getElementById('nk-r');rb.onclick=function(){if(busy)return;log.innerHTML='<div class="hi" id="nk-hi">Hi! Ask me anything about my work.</div>';hist=[];used=0;cnt.textContent='0/'+MAX;chips.style.display='';rb.classList.remove('on');inp.value='';inp.focus({preventScroll:true})};
+scrim.onclick=function(){open(false)};
+form.onsubmit=function(e){e.preventDefault();var q=inp.value;inp.value='';ask(q)};
+box.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')open(false)});
+})();
+</script>
+
 </body>
 </html>

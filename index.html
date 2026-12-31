@@ -3459,6 +3459,8 @@ html.menu-open #nk-fab{display:none}
 #nk{border-radius:30px 0 0 30px}
 #nk form{background:#fff !important;border:1px solid rgba(20,20,20,.22) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:0 6px 20px rgba(20,20,40,.12) !important}
 #nk-chips button{border:0 !important;box-shadow:none !important}
+.nk-more{align-self:flex-start;margin-top:4px}.nk-more small{display:block;font-size:11px;color:#5a5755;margin:0 0 8px}.nk-more div{display:flex;flex-wrap:wrap;gap:8px}
+.nk-more button{font:inherit;font-size:12.5px;color:#1b1a19;text-align:left;background:rgba(255,255,255,.55);border:0;border-radius:999px;padding:7px 13px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.nk-more button:hover{background:rgba(255,255,255,.85)}
 </style>
 <button id="nk-fab" aria-expanded="false" aria-controls="nk"><i></i>Ask Nikhil</button>
 <div id="nk-scrim"></div>
@@ -3473,20 +3475,26 @@ html.menu-open #nk-fab{display:none}
 (function(){
 /* Set this to your deployed Cloudflare Worker URL (see worker.js) to get live Claude replies.
    Left empty, the assistant answers from the facts below and works with no server. */
-var PROXY_URL='';
+var PROXY_URL='https://ask-nikhil.nikhil-shankar9889844.workers.dev';
 var FACTS=[
-{k:'who about intro nikhil designer yourself introduce',a:"I'm Nikhil, a product designer based in Bangalore. I design mobility, rewards and support experiences, from driver tools to customer apps, and I'm currently open to full-time product designer roles."},
+{k:'why love passion motivation enjoy inspire inspires keeps going puzzle systems engineering background think thinking feel',a:"I like designing for real, everyday people, the drivers and riders using the apps I work on, and then seeing what changes. At Namma Yatri that meant customers growing by about 68% and cancellations dropping by about 25%. That's what keeps me going."},
+{k:'process workflow method how work works problem solve solving approach',a:"I start from what drivers and riders actually need, then design the whole flow around that, from rewards and subscriptions to support. I've worked on both the driver and the customer side, so I try to keep both in mind. Then I look at the results, like customers up about 68% and cancellations down about 25%."},
+{k:'next looking want goals future role team company dream',a:"I'm looking for a full-time product designer role where I can keep designing things that help real people. I'm open to opportunities in India, abroad and remote."},
+{k:'hobbies hobby interests personal fun free time outside',a:"Outside of client work I like experimenting with new ideas, like the AI and 3D things on my AI Experiments page. Beyond that, I'd love to chat in person!"},
+{k:'hi hello hey hola greetings yo morning evening',a:"Hey, nice to meet you! I'm Nikhil, a product designer from Bangalore. Ask me about my work, my projects, how I got into design, or what I'm looking for next."},
+{k:'thanks thank cool nice great awesome wow amazing',a:"Thanks, that means a lot! Anything else you'd like to know about me or my work?"},
+{k:'doing today feeling',a:"Doing great, thanks for asking! Always happy to talk design. What would you like to know?"},
+{k:'who about intro nikhil designer yourself introduce',a:"I'm Nikhil, a product designer based in Bangalore. I design mobility apps, rewards and support experiences, and I enjoy experimenting with new ideas, including AI and 3D. I'm currently open to full-time product designer roles. Happy to tell you about my work, how I got here, or what I'm looking for next."},
 {k:'experience work history job career company companies',a:"Most recently I was a Product Designer at Namma Yatri (June 2025 to July 2026). Before that I was a UI/UX Designer at Sulopa Technologies (July 2024 to April 2025), and I started with an internship at Hartvin Technology (April to June 2024)."},
-{k:'proud best favorite favourite highlight achievement accomplishment',a:"I'm most proud of the Namma Yatri rider app redesign: helping make city travel fairer and commission-free for 5M+ daily users."},
-{k:'rider app redesign commission free fair users million daily scale',a:"The rider app redesign at Namma Yatri is the work I'm proudest of. It helped make city travel fairer and commission-free for over 5 million daily users, and I improved the customer-side UI along the way. Customers grew by about 68% and cancellations dropped by about 25%."},
-{k:'namma yatri ride driver results impact numbers metrics',a:"At Namma Yatri I worked across both the driver and customer sides. I redesigned the rider app, improved the customer UI, introduced driver rewards, and designed the driver subscription flow, voice bot assistance, driver feedback, and help and support. Customers grew by about 68% and cancellations dropped by about 25%."},
+{k:'proud best highlight achievement accomplishment',a:"I'm most proud of the work at Namma Yatri that improved the customer experience and introduced driver rewards. Customers grew by about 68% and cancellations dropped by about 25%."},
+{k:'namma yatri ride driver results impact numbers metrics',a:"At Namma Yatri I worked across both the driver and customer sides. I improved the customer-side UI, introduced driver rewards, and designed the driver subscription flow, voice bot assistance, driver feedback, and help and support. Customers grew by about 68% and cancellations dropped by about 25%."},
 {k:'customer ui improve cancellations customers growth riders passenger',a:"On the customer side I improved the UI at Namma Yatri. Together with the driver rewards I introduced, customers grew by about 68% and driver and customer cancellations dropped by about 25%."},
 {k:'rewards points incentive',a:"I introduced driver rewards and points at Namma Yatri, It's part of the work that went with the customer UI improvements, and cancellations came down by about 25%."},
 {k:'subscription plan pricing',a:"I designed the driver subscription flow at Namma Yatri."},
 {k:'voice bot assistant assistance voice',a:"I designed the voice bot assistance experience at Namma Yatri."},
 {k:'feedback driver feedback ratings',a:"I designed the driver feedback flow at Namma Yatri."},
 {k:'help support customer care issues',a:"I designed the help and support experience at Namma Yatri."},
-{k:'projects apps work portfolio built designed worked yatri sathi odisha',a:"I've worked on Namma Yatri, Yatri Sathi and Odisha Yatri, and I designed the Saarige app. At Namma Yatri that included the rider app redesign, rewards and points, subscription flow, voice bot assistance, driver feedback, and help and support."},
+{k:'projects apps work portfolio built designed worked yatri sathi odisha',a:"A few I'd point you to: Saarige and Intellect, both featured in the Work section on this page, and the mobility apps I've worked on: Namma Yatri, Yatri Sathi and Odisha Yatri. I also built a small AI experiment, a 3D season ball, that you'll find under AI Experiments."},
 {k:'saarige',a:"Saarige is an app I designed, and it's featured in the Work section on this page. Scroll down to see how it came together."},
 {k:'3d assets prompting ai prompt visuals generate learn learning learned',a:"At Namma Yatri I learned AI prompting for 3D assets. When the visual designers were busy with other work, I created the visuals myself by prompting AI tools for 3D assets, which kept projects moving. I've kept experimenting since, and there's an AI Experiments page on this site with a 3D season ball I made."},
 {k:'research learning skills tools process user users insights approach',a:"I like learning by doing: I pick up new tools when a project needs them, like AI prompting for 3D assets at Namma Yatri, and I'm always keen to try new things. My formal learning includes an MCA at Jain University and a UI/UX design course at Arena Animation."},
@@ -3496,27 +3504,32 @@ var FACTS=[
 {k:'ai experiments season ball 3d fun play',a:"This site has an AI Experiments page with a Magic season ball: a tiny 3D city inside a glass ball. You can turn it, switch seasons and even control it with your hand through the camera."},
 {k:'hire available open job role opportunity full-time location relocate remote contact email reach',a:"Yes, I'm open to full-time product designer roles, in India, abroad or remote. I'm in Bangalore right now. The easiest way to reach me is the Contact section on this page."},
 {k:'resume cv download',a:"You can open my one-page resume from the Resume link in the menu."},
-{k:'design values principles philosophy strategy product',a:"I write about how I work in the 'My Design values' section further down this page. In short, I care about designs that feel simple and human, and I like solving real problems for the people using them."}];
+{k:'design values principles philosophy strategy product parts',a:"I write about how I work in the 'My Design values' section further down this page. In short, I care about designs that feel simple and human, and I like solving real problems for the people using them."}];
 var CHIPS=['What projects have you worked on?','How do you approach product strategy?','What are your favorite parts of design?','What are you most proud of?'];
 (function(){var i=document.querySelector('#nk-fab i');if(i)i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="nkg" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2f7bff"/><stop offset=".55" stop-color="#19c2c9"/><stop offset="1" stop-color="#3ddc84"/></linearGradient></defs><path d="M12 0C12 6.6 17.4 12 24 12 17.4 12 12 17.4 12 24 12 17.4 6.6 12 0 12 6.6 12 12 6.6 12 0Z" fill="url(#nkg)"/></svg>'})();
 var log=document.getElementById('nk-log'),form=document.getElementById('nk-f'),inp=document.getElementById('nk-i'),box=document.getElementById('nk'),scrim=document.getElementById('nk-scrim'),cnt=document.getElementById('nk-n'),fab=document.getElementById('nk-fab'),chips=document.getElementById('nk-chips');
 var hist=[],busy=false,used=0,MAX=10;
+var POOL=CHIPS.concat(['Where did you study?','Are you open to work?','What did you learn with 3D prompting?']),asked={};
+function more(){var o=document.getElementById('nk-more');if(o)o.remove();var left=POOL.filter(function(q){return!asked[q]}).slice(0,3);if(!left.length)return;
+ var w=document.createElement('div');w.className='nk-more';w.id='nk-more';w.innerHTML='<small>Keep exploring</small><div></div>';
+ left.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){ask(q)};w.lastChild.appendChild(b)});log.appendChild(w);log.scrollTop=log.scrollHeight}
+
 function add(t,c){var p=document.createElement('p');p.className=c;p.textContent=t;log.appendChild(p);log.scrollTop=log.scrollHeight;return p}
-function local(q){q=q.toLowerCase().replace(/[^a-z0-9% ]/g,' ');var w=q.split(/\s+/).filter(function(x){return x.length>2}),best=null,bs=0;
+function local(q){if(/how are you|how'?s it going|how r u|how do you do\b/i.test(q))return FACTS.filter(function(f){return f.k.indexOf('doing today')===0})[0].a;q=q.toLowerCase().replace(/[^a-z0-9% ]/g,' ');var w=q.split(/\s+/).filter(function(x){return x.length>1}),best=null,bs=0;
  FACTS.forEach(function(f){var s=0,ks=f.k.split(' ');w.forEach(function(x){ks.forEach(function(k){if(k===x)s+=2;else if(k.length>3&&(k.indexOf(x)===0||x.indexOf(k)===0))s+=1})});if(s>bs){bs=s;best=f}});
- return bs>0?best.a:"Hmm, I can only really talk about my own work. Try asking about my projects, my results at Namma Yatri, where I studied, or whether I'm open to work."}
+ return bs>0?best.a:"Good question, I don't have a full answer for that one yet. I can tell you about my projects, my background, how I like to work, or what I'm looking for next. What would you like to know?"}
 async function live(){var r=await fetch(PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});if(!r.ok)throw 0;var j=await r.json();if(!j.reply)throw 0;return j.reply}
 function type(el,t){if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=t;return Promise.resolve()}return new Promise(function(ok){var i=0,w=t.split(' ');el.textContent='';(function n(){i=Math.min(w.length,i+2);el.textContent=w.slice(0,i).join(' ');log.scrollTop=log.scrollHeight;i<w.length?setTimeout(n,28):ok()})()})}
 async function ask(q){if(busy||!q.trim())return;if(used>=MAX){add('You have used all 10 questions for this chat. Reach out through the Contact section to continue.','b');return}busy=true;used++;document.getElementById('nk-r').classList.add('on');cnt.textContent=used+'/'+MAX;var hi=document.getElementById('nk-hi');if(hi)hi.remove();chips.style.display='none';add(q,'u');hist.push({role:'user',content:q});
  var d=add('','b');d.innerHTML='<span class="nk-dots"><span></span><span></span><span></span></span>';var a;
  try{a=PROXY_URL?await live():(await new Promise(function(r){setTimeout(r,450)}),local(q))}catch(e){a=local(q)}
- await type(d,a);hist.push({role:'assistant',content:a});log.scrollTop=log.scrollHeight;busy=false}
+ await type(d,a);asked[q]=1;more();hist.push({role:'assistant',content:a});log.scrollTop=log.scrollHeight;busy=false}
 function open(o){box.classList.toggle('on',o);scrim.classList.toggle('on',o);box.setAttribute('aria-hidden',!o);fab.setAttribute('aria-expanded',o);if(o)setTimeout(function(){inp.focus({preventScroll:true})},380);else fab.focus({preventScroll:true})}
 CHIPS.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){ask(c)};chips.appendChild(b)});
 function sync(){var t=document.querySelector('.links'),r=t&&t.getBoundingClientRect();if(!r||!r.height){t=document.querySelector('.burger');r=t&&t.getBoundingClientRect()}
  if(r&&r.height){fab.style.right=t&&t.classList.contains('burger')?(document.documentElement.clientWidth-r.left+12)+'px':'';var hh=Math.round(r.height*.8);fab.style.top=(r.top+(r.height-hh)/2)+'px';fab.style.height=hh+'px';fab.style.fontSize=Math.max(12,Math.min(12.5,r.height*.3))+'px'}}
 sync();addEventListener('resize',sync);addEventListener('load',sync);setTimeout(sync,600);setInterval(sync,1000);
-fab.onclick=function(){open(!box.classList.contains('on'))};document.getElementById('nk-x').onclick=function(){open(false)};var rb=document.getElementById('nk-r');rb.onclick=function(){if(busy)return;log.innerHTML='<div class="hi" id="nk-hi">Hi! Ask me anything about my work.</div>';hist=[];used=0;cnt.textContent='0/'+MAX;chips.style.display='';rb.classList.remove('on');inp.value='';inp.focus({preventScroll:true})};
+fab.onclick=function(){open(!box.classList.contains('on'))};document.getElementById('nk-x').onclick=function(){open(false)};var rb=document.getElementById('nk-r');rb.onclick=function(){if(busy)return;log.innerHTML='<div class="hi" id="nk-hi">Hi! Ask me anything about my work.</div>';hist=[];asked={};used=0;cnt.textContent='0/'+MAX;chips.style.display='';rb.classList.remove('on');inp.value='';inp.focus({preventScroll:true})};
 scrim.onclick=function(){open(false)};
 form.onsubmit=function(e){e.preventDefault();var q=inp.value;inp.value='';ask(q)};
 box.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')open(false)});

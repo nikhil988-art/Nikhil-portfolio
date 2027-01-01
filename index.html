@@ -3467,6 +3467,11 @@ html.menu-open #nk-fab{display:none}
 #nk-log .b{line-height:1.8!important}
 #nk-log .u{line-height:1.5!important}
 #nk-log p{font-weight:400!important}
+
+#nk{background:radial-gradient(60% 42% at 88% 6%,rgba(110,165,255,.50),transparent 70%),radial-gradient(55% 38% at 6% 34%,rgba(110,225,185,.42),transparent 70%),radial-gradient(75% 45% at 72% 98%,rgba(255,196,160,.40),transparent 70%),linear-gradient(165deg,rgba(255,255,255,.86),rgba(246,250,255,.74)) !important;background-size:150% 150%,150% 150%,150% 150%,100% 100% !important;background-position:0% 0%,100% 30%,50% 100%,0 0 !important;animation:nkbg 22s ease-in-out infinite alternate}
+@keyframes nkbg{to{background-position:100% 20%,0% 70%,20% 0%,0 0}}
+#nk::before{background-image:radial-gradient(rgba(70,130,220,.38) 1px,transparent 1.2px) !important;opacity:.4 !important}
+@media (prefers-reduced-motion:reduce){#nk{animation:none}}
 </style>
 <button id="nk-fab" aria-expanded="false" aria-controls="nk"><i></i>Ask Nikhil</button>
 <div id="nk-scrim"></div>
@@ -3508,7 +3513,7 @@ var FACTS=[
 {k:'hartvin intern internship',a:"I started my career with an internship at Hartvin Technology, from April to June 2024."},
 {k:'education study studied degree university college mca course',a:"I did my MCA at Jain University in Bangalore (February 2024 to January 2026), and before that a UI/UX design course at Arena Animation, also in Bangalore (2022 to 2023)."},
 {k:'ai experiments season ball 3d fun play',a:"This site has an AI Experiments page with a Magic season ball: a tiny 3D city inside a glass ball. You can turn it, switch seasons and even control it with your hand through the camera."},
-{k:'hire available open job role opportunity full-time location relocate remote contact email reach',a:"Yes, I'm open to full-time product designer roles, in India, abroad or remote. I'm in Bangalore right now. The easiest way to reach me is the Contact section on this page."},
+{k:'hire available open job role opportunity full-time location relocate remote contact email reach',a:"Yes! I'm actively open to Product Designer and UI/UX Designer roles, full-time, in Bengaluru or remote. I've shipped user-facing product experiences at Namma Yatri, Sulopa and Hartvin, and I'd love to connect about new opportunities."},
 {k:'resume cv download',a:"You can open my one-page resume from the Resume link in the menu."},
 {k:'design values principles philosophy strategy product parts',a:"I write about how I work in the 'My Design values' section further down this page. In short, I care about designs that feel simple and human, and I like solving real problems for the people using them."}];
 var CHIPS=['What projects have you worked on?','How do you approach product strategy?','What are your favorite parts of design?','What are you most proud of?'];
@@ -3521,7 +3526,7 @@ function more(){var o=document.getElementById('nk-more');if(o)o.remove();var lef
  left.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){ask(q)};w.lastChild.appendChild(b)});log.appendChild(w);log.scrollTop=log.scrollHeight}
 
 function add(t,c){var p=document.createElement('p');p.className=c;p.textContent=t;log.appendChild(p);log.scrollTop=log.scrollHeight;return p}
-function local(q){if(/how are you|how'?s it going|how r u|how do you do\b/i.test(q))return FACTS.filter(function(f){return f.k.indexOf('doing today')===0})[0].a;q=q.toLowerCase().replace(/[^a-z0-9% ]/g,' ');var w=q.split(/\s+/).filter(function(x){return x.length>1}),best=null,bs=0;
+function local(q){if(/open to|open for|are you available|available for|hiring|hire you|looking for (a )?(job|work|role)/i.test(q))return FACTS.filter(function(f){return f.k.indexOf('hire available')===0})[0].a;if(/how are you|how'?s it going|how r u|how do you do\b/i.test(q))return FACTS.filter(function(f){return f.k.indexOf('doing today')===0})[0].a;q=q.toLowerCase().replace(/[^a-z0-9% ]/g,' ');var w=q.split(/\s+/).filter(function(x){return x.length>1}),best=null,bs=0;
  FACTS.forEach(function(f){var s=0,ks=f.k.split(' ');w.forEach(function(x){ks.forEach(function(k){if(k===x)s+=2;else if(k.length>3&&(k.indexOf(x)===0||x.indexOf(k)===0))s+=1})});if(s>bs){bs=s;best=f}});
  return bs>0?best.a:"Good question, I don't have a full answer for that one yet. I can tell you about my projects, my background, how I like to work, or what I'm looking for next. What would you like to know?"}
 async function live(){var r=await fetch(PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});if(!r.ok)throw 0;var j=await r.json();if(!j.reply)throw 0;return j.reply}
